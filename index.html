@@ -1,0 +1,1247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05050b">
+<title>The World of Ishitaa | 17 December</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+:root{
+ --black:#05050b;
+ --wine:#150d32;
+ --red:#5620a6;
+ --gold:#8e52ff;
+ --lightgold:#d5c0ff;
+ --cream:#f0edff;
+ --muted:#aaa2c5;
+ --purple:#9b4dff;
+ --blue:#00cfff;
+ --neon:#42e5ff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+ background:var(--black);
+ color:var(--cream);
+ font-family:Inter,sans-serif;
+ overflow-x:hidden;
+}
+
+button{font-family:inherit;cursor:pointer}
+::selection{background:#7a36ff;color:white}
+
+#stars{
+ position:fixed;inset:0;
+ z-index:0;pointer-events:none;
+}
+
+#cursor-glow{
+ position:fixed;width:250px;height:250px;
+ border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,#7c39ff25,transparent 70%);
+ transform:translate(-50%,-50%);
+ z-index:0;
+}
+
+/* INTRO */
+
+#intro{
+ position:fixed;inset:0;
+ z-index:100;
+ display:flex;align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+ background:
+ radial-gradient(ellipse at center,#25104d 0%,#0c0920 45%,#030309 100%);
+ transition:1.5s ease;
+}
+
+#intro.gone{opacity:0;visibility:hidden;pointer-events:none}
+
+.intro-label{
+ font-family:Cinzel,serif;
+ font-size:10px;letter-spacing:7px;
+ color:var(--blue);margin-bottom:35px;
+}
+
+.intro-name{
+ font-family:Cinzel,serif;
+ font-weight:400;
+ font-size:clamp(40px,10vw,105px);
+ letter-spacing:4px;
+ color:var(--cream);
+ text-shadow:0 0 50px #914aff80;
+}
+
+.intro-name span{
+ display:block;
+ font-family:'Cormorant Garamond',serif;
+ font-style:italic;color:var(--purple);
+ font-size:1.15em;letter-spacing:2px;
+ text-shadow:0 0 35px #8b45ff;
+}
+
+.intro-line{
+ width:100px;height:1px;
+ background:linear-gradient(90deg,transparent,var(--blue),var(--purple),transparent);
+ margin:35px auto;
+}
+
+.intro-sub{
+ font-size:10px;letter-spacing:5px;color:#b4caff;
+}
+
+.enter-button{
+ margin-top:55px;
+ background:transparent;color:var(--neon);
+ border:1px solid var(--purple);
+ padding:17px 35px;letter-spacing:4px;
+ font-size:10px;transition:.5s;
+}
+
+.enter-button:hover{
+ background:var(--purple);color:white;
+ box-shadow:0 0 45px #823cff90;
+}
+
+.intro-small{
+ margin-top:45px;font-size:9px;
+ letter-spacing:3px;color:#7775ad;
+}
+
+/* MAIN */
+
+main{position:relative;z-index:1;opacity:0;transition:2s}
+main.visible{opacity:1}
+
+section{
+ min-height:100vh;padding:110px 7%;
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+ text-align:center;position:relative;overflow:hidden;
+}
+
+.eyebrow{
+ font-family:Cinzel,serif;
+ font-size:10px;letter-spacing:5px;
+ color:var(--blue);margin-bottom:25px;
+}
+
+.heading{
+ font-family:Cinzel,serif;font-weight:400;
+ font-size:clamp(36px,7vw,75px);line-height:1.2;
+}
+
+.italic{
+ font-family:'Cormorant Garamond',serif;
+ font-style:italic;color:var(--purple);
+ text-shadow:0 0 25px #8d44ff55;
+}
+
+.description{
+ color:var(--muted);font-size:13px;
+ line-height:2.2;max-width:620px;margin:25px auto 0;
+}
+
+.gold-button{
+ border:1px solid var(--blue);
+ background:transparent;color:var(--neon);
+ padding:16px 29px;font-size:10px;
+ letter-spacing:3px;margin-top:35px;transition:.4s;
+}
+
+.gold-button:hover{
+ background:var(--blue);color:#05050b;
+ box-shadow:0 0 30px #00cfff80;
+}
+
+.glow{
+ position:absolute;width:400px;height:400px;
+ background:#6c28ff35;filter:blur(100px);
+ border-radius:50%;z-index:-1;pointer-events:none;
+}
+
+/* NAVIGATION */
+
+nav{
+ position:fixed;top:0;left:0;width:100%;
+ z-index:30;display:flex;
+ justify-content:space-between;align-items:center;
+ padding:20px 6%;background:#05050bc9;
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid #814bff30;
+}
+
+.nav-logo{
+ font-family:Cinzel,serif;font-size:17px;
+ color:var(--purple);letter-spacing:3px;
+ text-shadow:0 0 15px #8c3dff;
+}
+
+.nav-date{font-size:9px;letter-spacing:2px;color:#a7c5f5}
+.menu-button{border:0;background:none;color:var(--blue);font-size:20px}
+.nav-links{display:flex;gap:24px}
+
+.nav-links a{
+ text-decoration:none;color:#bcb5df;
+ font-size:9px;letter-spacing:2px;transition:.3s;
+}
+
+.nav-links a:hover{color:var(--blue)}
+
+@media(max-width:650px){
+ .nav-links{display:none}
+ .nav-date{font-size:8px}
+}
+
+/* HERO CASTLE */
+
+#kingdom{
+ background:
+ radial-gradient(ellipse at 50% 85%,#32106b65,transparent 50%),
+ linear-gradient(#05050b,#100b24 65%,#05050b);
+}
+
+.hero-content{position:relative;z-index:4}
+
+.hero-title{
+ font-family:Cinzel,serif;
+ font-size:clamp(36px,7vw,85px);
+ font-weight:400;line-height:1.3;
+ text-shadow:0 0 35px #8a42ff44;
+}
+
+.hero-title span{
+ display:block;font-family:'Cormorant Garamond',serif;
+ font-style:italic;color:var(--blue);font-size:1.4em;
+ text-shadow:0 0 30px #00cfff77;
+}
+
+.hero-sub{
+ margin-top:20px;color:#b5b7e6;
+ letter-spacing:4px;font-size:10px;
+}
+
+.castle-scene{
+ height:320px;width:min(650px,100%);
+ position:relative;margin:35px auto 10px;
+ perspective:700px;
+}
+
+.castle{
+ position:absolute;bottom:10px;left:50%;
+ transform:translateX(-50%);
+ width:260px;height:150px;
+ background:linear-gradient(90deg,#110b28,#38216b 50%,#100b27);
+ border:1px solid #8659ff;
+ box-shadow:0 0 65px #753dff40;
+}
+
+.castle:before{
+ content:"";position:absolute;top:-50px;left:0;
+ width:100%;height:50px;
+ background:linear-gradient(135deg,#6432c4,#170c36);
+ clip-path:polygon(0 100%,10% 0,90% 0,100% 100%);
+}
+
+.tower{
+ position:absolute;bottom:10px;width:65px;height:220px;
+ background:linear-gradient(90deg,#0e0924,#38206b,#100923);
+ border:1px solid #8d64ff;
+}
+
+.tower:before{
+ content:"";position:absolute;top:-55px;left:-5px;
+ width:75px;height:55px;
+ background:linear-gradient(135deg,#a16cff,#31145d);
+ clip-path:polygon(50% 0,100% 100%,0 100%);
+}
+
+.tower.left{left:45px}
+.tower.right{right:45px}
+
+.tower.mid{
+ left:50%;transform:translateX(-50%);
+ height:270px;width:75px;
+ background:linear-gradient(90deg,#24104c,#6433a9,#24104c);
+}
+
+.tower.mid:before{
+ top:-75px;height:75px;width:85px;
+ background:linear-gradient(135deg,#00baff,#6837d4);
+}
+
+.castle-window{
+ position:absolute;width:17px;height:37px;
+ border-radius:15px 15px 0 0;
+ background:#00cfff;
+ box-shadow:0 0 20px #00cfff,0 0 40px #8747ff;
+ bottom:25px;left:50%;transform:translateX(-50%);
+}
+
+.tower.left .castle-window,.tower.right .castle-window{bottom:30px}
+
+.castle-door{
+ position:absolute;bottom:0;left:50%;
+ transform:translateX(-50%);
+ height:75px;width:40px;border-radius:20px 20px 0 0;
+ background:#070713;border:1px solid var(--blue);
+ box-shadow:0 0 15px #00cfff55;
+}
+
+.moon{
+ position:absolute;top:0;right:12%;
+ width:70px;height:70px;border-radius:50%;
+ background:radial-gradient(circle,#e3e6ff,#9d85ff);
+ box-shadow:0 0 55px #8c6aff88;
+}
+
+.scene-ground{
+ position:absolute;bottom:0;left:0;width:100%;height:25px;
+ background:linear-gradient(transparent,#201044);
+}
+
+.hero-bottom{
+ margin-top:25px;font-size:9px;
+ letter-spacing:4px;color:#8e91c3;
+}
+
+/* PORTAL */
+
+#portal-section{
+ background:radial-gradient(ellipse at center,#24104c,#080716 60%,#05050b);
+}
+
+.portal{
+ position:relative;width:220px;height:300px;
+ border:3px solid var(--purple);
+ border-radius:120px 120px 15px 15px;
+ background:radial-gradient(ellipse at center,#854bff40,#00cfff20,transparent);
+ box-shadow:0 0 30px #8d46ff66,inset 0 0 40px #00cfff30;
+ display:flex;align-items:center;justify-content:center;
+ margin:50px auto 10px;transition:1s;cursor:pointer;
+}
+
+.portal:before{
+ content:"";position:absolute;inset:12px;
+ border:1px solid #00cfff88;border-radius:110px 110px 8px 8px;
+}
+
+.portal:hover{
+ transform:scale(1.05);
+ box-shadow:0 0 80px #8144ffcc,0 0 120px #00cfff55;
+}
+
+.portal-symbol{
+ font-family:'Cormorant Garamond';
+ font-size:65px;color:var(--blue);
+ text-shadow:0 0 35px var(--blue);
+ animation:pulse 3s infinite;
+}
+
+@keyframes pulse{50%{transform:scale(1.12);opacity:.7}}
+
+/* CHAPTERS */
+
+#chapters{background:linear-gradient(#05050b,#130c29,#05050b)}
+
+.chapter-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:20px;width:min(950px,100%);margin-top:55px;
+}
+
+.chapter-card{
+ padding:40px 25px;min-height:270px;
+ border:1px solid #814bff66;
+ background:linear-gradient(145deg,#211344dd,#090817);
+ transition:.5s;cursor:pointer;position:relative;overflow:hidden;
+}
+
+.chapter-card:hover{
+ transform:translateY(-12px);
+ border-color:var(--blue);
+ box-shadow:0 15px 50px #814bff33;
+}
+
+.chapter-number{
+ font-family:Cinzel,serif;font-size:38px;
+ color:var(--blue);opacity:.9;
+}
+
+.chapter-card h3{
+ font-family:'Cormorant Garamond';font-size:32px;
+ font-weight:400;margin:20px 0 10px;color:#d9caff;
+}
+
+.chapter-card p{font-size:11px;line-height:1.9;color:#aaa2c5}
+
+.chapter-card small{
+ display:block;margin-top:20px;color:var(--blue);
+ letter-spacing:3px;font-size:9px;
+}
+
+@media(max-width:700px){
+ .chapter-grid{grid-template-columns:1fr}
+ .chapter-card{min-height:210px}
+}
+
+/* CHAPTER POPUP */
+
+#chapter-popup{
+ position:fixed;inset:0;z-index:80;
+ background:#03030bed;backdrop-filter:blur(12px);
+ display:none;align-items:center;justify-content:center;padding:20px;
+}
+
+#chapter-popup.active{display:flex}
+
+.popup-content{
+ width:min(600px,100%);padding:50px 30px;
+ text-align:center;border:1px solid var(--purple);
+ background:linear-gradient(145deg,#21123f,#080715);
+ box-shadow:0 0 50px #814bff22;position:relative;
+}
+
+.popup-content h2{
+ font-family:'Cormorant Garamond';
+ font-size:50px;color:var(--blue);font-weight:400;
+}
+
+.popup-content p{
+ color:#c0b7d9;line-height:2.1;margin-top:25px;font-size:14px;
+}
+
+.close-popup{
+ position:absolute;right:20px;top:15px;
+ background:none;border:0;color:var(--blue);font-size:25px;
+}
+
+/* TREASURE */
+
+#treasure{
+ background:radial-gradient(ellipse,#241044,#05050b 70%);
+}
+
+.chest{
+ width:220px;height:150px;margin:55px auto 20px;
+ position:relative;cursor:pointer;transition:.5s;
+}
+
+.chest:hover{transform:scale(1.07)}
+
+.chest-top{
+ position:absolute;top:0;left:0;width:220px;height:75px;
+ border-radius:110px 110px 5px 5px;
+ background:linear-gradient(145deg,#9c68ff,#39206b);
+ border:3px solid #b68aff;
+ transform-origin:bottom;transition:.8s;z-index:2;
+}
+
+.chest-bottom{
+ position:absolute;bottom:0;width:220px;height:85px;
+ background:linear-gradient(145deg,#5733a4,#150b35);
+ border:3px solid #8057df;border-radius:5px 5px 15px 15px;
+}
+
+.chest-lock{
+ position:absolute;z-index:3;top:55px;left:90px;
+ width:40px;height:45px;background:#00cfff;
+ border:2px solid #4b24a1;border-radius:5px;
+ display:grid;place-items:center;color:#10102b;
+}
+
+.chest.open .chest-top{transform:rotateX(130deg)}
+
+#treasure-message{
+ display:none;width:min(650px,100%);
+ background:#ffffff08;border:1px solid #8057df;
+ padding:35px;margin-top:40px;animation:appear 1s;
+}
+
+#treasure-message.show{display:block}
+
+#treasure-message p{
+ color:#ded8f4;font-family:'Cormorant Garamond';
+ font-size:22px;line-height:1.9;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:none}
+}
+
+/* GALLERY */
+
+#gallery{background:linear-gradient(#05050b,#17102d,#05050b)}
+
+.gallery-grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:18px;width:min(850px,100%);margin-top:50px;
+}
+
+.photo-card{
+ height:280px;border:1px solid #8150db;
+ background:linear-gradient(145deg,#231344,#090817);
+ position:relative;overflow:hidden;
+}
+
+.photo-card img{
+ width:100%;height:100%;object-fit:cover;display:none;transition:.7s;
+}
+
+.photo-card.has-photo img{display:block}
+.photo-card.has-photo .photo-placeholder{display:none}
+
+.photo-card.has-photo .photo-upload{
+ position:absolute;bottom:10px;right:10px;background:#090609dd;
+}
+
+.photo-card:hover img{transform:scale(1.06)}
+
+.photo-placeholder{
+ height:100%;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:15px;color:#b7add9;
+}
+
+.photo-placeholder span{font-size:40px;color:var(--blue)}
+
+.photo-upload{
+ display:inline-block;border:1px solid var(--blue);
+ padding:12px 20px;font-size:9px;
+ letter-spacing:2px;color:var(--blue);cursor:pointer;
+}
+
+.photo-upload input{display:none}
+
+@media(max-width:600px){
+ .gallery-grid{grid-template-columns:1fr}
+ .photo-card{height:250px}
+}
+
+/* SECRET PUZZLE */
+
+#secret{background:radial-gradient(ellipse,#251047,#05050b 70%)}
+
+.code-input{
+ background:#100d22;border:1px solid var(--purple);
+ color:var(--blue);text-align:center;width:180px;
+ padding:17px;font-size:25px;letter-spacing:12px;
+ margin-top:30px;outline:none;
+}
+
+.code-input:focus{box-shadow:0 0 25px #8048ff66}
+
+#secret-result{
+ color:var(--blue);font-family:'Cormorant Garamond';
+ font-size:25px;margin-top:25px;
+}
+
+/* FINAL */
+
+#final{
+ background:radial-gradient(ellipse at center,#32106488,transparent 65%),#05050b;
+}
+
+.final-heart{
+ font-size:65px;color:var(--blue);
+ text-shadow:0 0 40px #00cfffaa;
+ animation:pulse 2.5s infinite;margin-bottom:35px;
+}
+
+.final-title{
+ font-family:Cinzel,serif;
+ font-size:clamp(37px,8vw,95px);
+ font-weight:400;line-height:1.4;
+}
+
+.final-title span{
+ display:block;font-family:'Cormorant Garamond';
+ font-style:italic;color:var(--purple);
+ font-size:1.4em;
+ text-shadow:0 0 35px #8c3dff88;
+}
+
+.final-text{
+ max-width:600px;color:#c3badc;
+ font-size:13px;line-height:2.3;margin-top:35px;
+}
+
+.final-sign{
+ font-family:'Cormorant Garamond';font-style:italic;
+ color:var(--blue);font-size:35px;margin-top:45px;
+}
+
+footer{
+ text-align:center;padding:30px 10px;
+ font-size:9px;letter-spacing:4px;color:#8580ae;
+ border-top:1px solid #8150db44;
+}
+
+/* PARTICLES */
+
+.particle{
+ position:fixed;bottom:-20px;pointer-events:none;
+ z-index:5;color:var(--blue);
+ animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+#music-btn{
+ position:fixed;right:20px;bottom:20px;z-index:40;
+ width:48px;height:48px;border-radius:50%;
+ background:#100d22;border:1px solid var(--blue);
+ color:var(--blue);font-size:18px;display:none;
+ box-shadow:0 0 20px #00cfff22;
+}
+
+#music-btn.active{display:block}
+
+.reveal{
+ opacity:0;transform:translateY(35px);transition:1s ease;
+}
+
+.reveal.show{opacity:1;transform:translateY(0)}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+<div id="cursor-glow"></div>
+
+<!-- OPENING -->
+
+<div id="intro">
+ <div class="intro-label">A STORY BEYOND THE STARS</div>
+ <h1 class="intro-name">THE WORLD OF <span>ISHITAA</span></h1>
+ <div class="intro-line"></div>
+ <div class="intro-sub">17 DECEMBER · OUR THIRD CHAPTER</div>
+ <button class="enter-button" onclick="enterWorld()">
+  ENTER THE KINGDOM &nbsp; ✦
+ </button>
+ <div class="intro-small">A PRIVATE WORLD CREATED BY SHIVAM</div>
+</div>
+
+<nav>
+ <div class="nav-logo">S ✦ I</div>
+ <div class="nav-links">
+  <a href="#kingdom">KINGDOM</a>
+  <a href="#chapters">CHAPTERS</a>
+  <a href="#treasure">LETTER</a>
+  <a href="#gallery">MEMORIES</a>
+ </div>
+ <div class="nav-date">17 · XII · 2026</div>
+</nav>
+
+<main id="main">
+
+<!-- HERO -->
+
+<section id="kingdom">
+ <div class="glow" style="top:25%;left:25%"></div>
+
+ <div class="hero-content reveal">
+  <div class="eyebrow">WELCOME TO A WORLD MADE FOR YOU</div>
+
+  <h1 class="hero-title">
+   A KINGDOM
+   <span>Beyond Imagination</span>
+  </h1>
+
+  <p class="hero-sub">WHERE EVERY STAR HOLDS A MEMORY</p>
+
+  <div class="castle-scene">
+   <div class="moon"></div>
+   <div class="tower left"><div class="castle-window"></div></div>
+   <div class="tower right"><div class="castle-window"></div></div>
+   <div class="castle"><div class="castle-door"></div></div>
+   <div class="tower mid"><div class="castle-window"></div></div>
+   <div class="scene-ground"></div>
+  </div>
+
+  <div class="hero-bottom">
+   ONE STORY · TWO NAMES · COUNTLESS MEMORIES
+  </div>
+
+  <a href="#portal-section">
+   <button class="gold-button">DISCOVER YOUR WORLD ↓</button>
+  </a>
+ </div>
+</section>
+
+<!-- PORTAL -->
+
+<section id="portal-section">
+ <div class="glow"></div>
+
+ <div class="reveal">
+  <div class="eyebrow">THE FIRST GATE</div>
+  <h2 class="heading">
+   Every beautiful story<br>
+   begins with <span class="italic">a door.</span>
+  </h2>
+
+  <p class="description">
+   Beyond this portal are three chapters,
+   a collection of little memories and
+   something special waiting just for you.
+  </p>
+
+  <div class="portal" onclick="openPortal()">
+   <div class="portal-symbol">S ♡ I</div>
+  </div>
+
+  <p class="description" id="portal-text">
+   TOUCH THE PORTAL TO DISCOVER
+  </p>
+ </div>
+</section>
+
+<!-- CHAPTERS -->
+
+<section id="chapters">
+ <div class="reveal">
+  <div class="eyebrow">THE BOOK OF US · 01—03</div>
+
+  <h2 class="heading">
+   Three chapters.<br>
+   <span class="italic">One beautiful beginning.</span>
+  </h2>
+
+  <p class="description">
+   Every month added another little page
+   to a story worth remembering.
+   Select a chapter to open it.
+  </p>
+ </div>
+
+ <div class="chapter-grid reveal">
+  <div class="chapter-card" onclick="showChapter(0)">
+   <div class="chapter-number">I</div>
+   <h3>September</h3>
+   <p>The beginning of something new.
+   The first page of our story.</p>
+   <small>OPEN CHAPTER →</small>
+  </div>
+
+  <div class="chapter-card" onclick="showChapter(1)">
+   <div class="chapter-number">II</div>
+   <h3>October</h3>
+   <p>More conversations, more memories,
+   and another page together.</p>
+   <small>OPEN CHAPTER →</small>
+  </div>
+
+  <div class="chapter-card" onclick="showChapter(2)">
+   <div class="chapter-number">III</div>
+   <h3>November</h3>
+   <p>Three months of a story
+   that keeps finding new beginnings.</p>
+   <small>OPEN CHAPTER →</small>
+  </div>
+ </div>
+</section>
+
+<!-- CHAPTER MODAL -->
+
+<div id="chapter-popup">
+ <div class="popup-content">
+  <button class="close-popup" onclick="closeChapter()">×</button>
+  <div class="eyebrow" id="popup-number">CHAPTER I</div>
+  <h2 id="popup-title">September</h2>
+  <p id="popup-text"></p>
+  <button class="gold-button" onclick="closeChapter()">CLOSE CHAPTER</button>
+ </div>
+</div>
+
+<!-- TREASURE -->
+
+<section id="treasure">
+ <div class="reveal">
+  <div class="eyebrow">A SECRET FROM THE KINGDOM</div>
+
+  <h2 class="heading">
+   Something is<br>
+   <span class="italic">waiting for you.</span>
+  </h2>
+
+  <p class="description">
+   Not every treasure is made of gold.
+   Some are made of words that come straight
+   from the heart.
+  </p>
+
+  <div class="chest" id="chest" onclick="openChest()">
+   <div class="chest-top"></div>
+   <div class="chest-bottom"></div>
+   <div class="chest-lock">✦</div>
+  </div>
+
+  <p style="color:var(--blue);font-size:10px;letter-spacing:3px">
+   CLICK TO UNLOCK YOUR TREASURE
+  </p>
+
+  <div id="treasure-message">
+   <div class="eyebrow">A LETTER FOR ISHITAA</div>
+
+   <p>
+    My dearest Ishitaa Enakshi,
+    <br><br>
+    If I could preserve one thing from these
+    three months, it would be all those little
+    moments that made this journey special.
+    <br><br>
+    The conversations, the smiles, the memories
+    and even the ordinary days became something
+    worth remembering.
+    <br><br>
+    I may not always find the perfect words,
+    but I hope you know how much you mean to me.
+    <br><br>
+    I don't know exactly what every tomorrow
+    will look like, but I look forward to
+    creating more beautiful memories together.
+    <br><br>
+    Happy 3rd Month Anniversary.
+    <br><br>
+    <span class="italic">With love, Shivam.</span>
+   </p>
+  </div>
+ </div>
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+ <div class="reveal">
+  <div class="eyebrow">THE ROYAL MEMORY ARCHIVE</div>
+
+  <h2 class="heading">
+   Little moments.<br>
+   <span class="italic">Eternal memories.</span>
+  </h2>
+
+  <p class="description">
+   Four little frames for the memories
+   you never want to lose.
+   Upload your favourite pictures.
+  </p>
+ </div>
+
+ <div class="gallery-grid reveal">
+
+  <div class="photo-card">
+   <img alt="Memory 1">
+   <div class="photo-placeholder">
+    <span>✦</span>
+    <p>THE BEGINNING</p>
+    <label class="photo-upload">UPLOAD PHOTO
+     <input type="file" accept="image/*" onchange="addPhoto(this)">
+    </label>
+   </div>
+   <label class="photo-upload">CHANGE PHOTO
+    <input type="file" accept="image/*" onchange="addPhoto(this)">
+   </label>
+  </div>
+
+  <div class="photo-card">
+   <img alt="Memory 2">
+   <div class="photo-placeholder">
+    <span>♡</span>
+    <p>A FAVOURITE MOMENT</p>
+    <label class="photo-upload">UPLOAD PHOTO
+     <input type="file" accept="image/*" onchange="addPhoto(this)">
+    </label>
+   </div>
+   <label class="photo-upload">CHANGE PHOTO
+    <input type="file" accept="image/*" onchange="addPhoto(this)">
+   </label>
+  </div>
+
+  <div class="photo-card">
+   <img alt="Memory 3">
+   <div class="photo-placeholder">
+    <span>✧</span>
+    <p>ONE BEAUTIFUL DAY</p>
+    <label class="photo-upload">UPLOAD PHOTO
+     <input type="file" accept="image/*" onchange="addPhoto(this)">
+    </label>
+   </div>
+   <label class="photo-upload">CHANGE PHOTO
+    <input type="file" accept="image/*" onchange="addPhoto(this)">
+   </label>
+  </div>
+
+  <div class="photo-card">
+   <img alt="Memory 4">
+   <div class="photo-placeholder">
+    <span>∞</span>
+    <p>MORE TO COME</p>
+    <label class="photo-upload">UPLOAD PHOTO
+     <input type="file" accept="image/*" onchange="addPhoto(this)">
+    </label>
+   </div>
+   <label class="photo-upload">CHANGE PHOTO
+    <input type="file" accept="image/*" onchange="addPhoto(this)">
+   </label>
+  </div>
+
+ </div>
+</section>
+
+<!-- SECRET PUZZLE -->
+
+<section id="secret">
+ <div class="reveal">
+  <div class="eyebrow">THE LAST MYSTERY</div>
+
+  <h2 class="heading">
+   Every kingdom<br>
+   has a <span class="italic">secret.</span>
+  </h2>
+
+  <p class="description">
+   A little puzzle before the final surprise.
+   Enter the date that started this beautiful chapter.
+  </p>
+
+  <input class="code-input" id="secret-code"
+   type="password" inputmode="numeric"
+   maxlength="8" placeholder="DDMMYYYY"
+   aria-label="Enter anniversary date">
+
+  <br>
+
+  <button class="gold-button" onclick="checkCode()">
+   UNLOCK THE FINAL CHAPTER
+  </button>
+
+  <div id="secret-result"></div>
+ </div>
+</section>
+
+<!-- FINAL -->
+
+<section id="final">
+ <div class="reveal">
+  <div class="final-heart">✦</div>
+
+  <div class="eyebrow">17 DECEMBER · A SPECIAL DAY</div>
+
+  <h1 class="final-title">
+   HAPPY THIRD
+   <span>Month Anniversary</span>
+  </h1>
+
+  <p class="final-text">
+   Dear Ishitaa Enakshi,
+   <br><br>
+   Three months ago, a new chapter began.
+   Today, this little universe exists to celebrate it.
+   <br><br>
+   May this be one of many beautiful milestones,
+   filled with laughter, understanding,
+   unforgettable memories and new adventures.
+   <br><br>
+   Thank you for being part of this story.
+  </p>
+
+  <div class="final-sign">
+   Always with love,<br>Shivam ♡
+  </div>
+
+  <button class="gold-button" onclick="celebrate()">
+   MAKE A WISH ✦
+  </button>
+ </div>
+</section>
+
+<footer>
+ THE WORLD OF ISHITAA · CREATED BY SHIVAM · 17.12.2026
+</footer>
+
+</main>
+
+<button id="music-btn" onclick="toggleMusic()">♫</button>
+
+<script>
+
+/* STAR FIELD */
+
+const canvas=document.getElementById('stars');
+const ctx=canvas.getContext('2d');
+let starsArray=[];
+
+function resizeCanvas(){
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
+ starsArray=[];
+
+ for(let i=0;i<150;i++){
+  starsArray.push({
+   x:Math.random()*canvas.width,
+   y:Math.random()*canvas.height,
+   r:Math.random()*1.5+.3,
+   alpha:Math.random(),
+   speed:Math.random()*.008+.002
+  });
+ }
+}
+
+function drawStars(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ starsArray.forEach(s=>{
+  s.alpha+=s.speed;
+  if(s.alpha>1||s.alpha<.15)s.speed*=-1;
+
+  ctx.beginPath();
+  ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+  ctx.fillStyle=`rgba(130,170,255,${s.alpha})`;
+  ctx.fill();
+ });
+
+ requestAnimationFrame(drawStars);
+}
+
+window.addEventListener('resize',resizeCanvas);
+resizeCanvas();
+drawStars();
+
+/* MOUSE GLOW */
+
+document.addEventListener('mousemove',e=>{
+ const glow=document.getElementById('cursor-glow');
+ glow.style.left=e.clientX+'px';
+ glow.style.top=e.clientY+'px';
+});
+
+/* INTRO */
+
+function enterWorld(){
+ document.getElementById('intro').classList.add('gone');
+ document.getElementById('main').classList.add('visible');
+ document.getElementById('music-btn').classList.add('active');
+}
+
+/* REVEAL */
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('show');
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>{
+ observer.observe(el);
+});
+
+/* PORTAL */
+
+function openPortal(){
+ const p=document.querySelector('.portal');
+
+ p.style.transform='scale(1.2)';
+ p.style.boxShadow='0 0 120px #8545ffcc,0 0 150px #00cfff77';
+
+ document.getElementById('portal-text').textContent=
+ 'THE MAGIC IS IN THE MEMORIES ✦';
+
+ setTimeout(()=>{
+  document.getElementById('chapters').scrollIntoView({
+   behavior:'smooth'
+  });
+ },800);
+}
+
+/* CHAPTERS */
+
+const chapterData=[
+ {
+  number:'CHAPTER I · SEPTEMBER',
+  title:'The Beginning',
+  text:'Every beautiful story starts somewhere. September marks the beginning of this chapter. A new connection, new conversations and the first pages of something meaningful. Some beginnings turn out to be much more special than we imagine.'
+ },
+ {
+  number:'CHAPTER II · OCTOBER',
+  title:'Getting Closer',
+  text:'A new month, more moments and more memories. October became another little chapter in our story. The simple conversations and everyday moments started becoming memories worth keeping.'
+ },
+ {
+  number:'CHAPTER III · NOVEMBER',
+  title:'A Growing Story',
+  text:'Three months of a journey filled with little moments. November reminds us that beautiful stories are not made in one day. They grow through time, care, patience and understanding.'
+ }
+];
+
+function showChapter(index){
+ const d=chapterData[index];
+
+ document.getElementById('popup-number').textContent=d.number;
+ document.getElementById('popup-title').textContent=d.title;
+ document.getElementById('popup-text').textContent=d.text;
+ document.getElementById('chapter-popup').classList.add('active');
+}
+
+function closeChapter(){
+ document.getElementById('chapter-popup').classList.remove('active');
+}
+
+/* TREASURE */
+
+let chestOpened=false;
+
+function openChest(){
+ if(chestOpened)return;
+ chestOpened=true;
+
+ document.getElementById('chest').classList.add('open');
+
+ setTimeout(()=>{
+  document.getElementById('treasure-message').classList.add('show');
+
+  document.getElementById('treasure-message').scrollIntoView({
+   behavior:'smooth',block:'center'
+  });
+ },700);
+}
+
+/* PHOTO UPLOAD */
+
+function addPhoto(input){
+ const file=input.files[0];
+ if(!file)return;
+ if(!file.type.startsWith('image/'))return;
+
+ const card=input.closest('.photo-card');
+ const img=card.querySelector('img');
+ const reader=new FileReader();
+
+ reader.onload=e=>{
+  img.src=e.target.result;
+  card.classList.add('has-photo');
+ };
+
+ reader.readAsDataURL(file);
+}
+
+/* SECRET CODE */
+
+function checkCode(){
+ const value=document.getElementById('secret-code').value;
+ const result=document.getElementById('secret-result');
+
+ if(value==='17092026'){
+  result.innerHTML='✦ THE FINAL CHAPTER IS YOURS ✦';
+  result.style.color='#00cfff';
+
+  setTimeout(()=>{
+   document.getElementById('final').scrollIntoView({
+    behavior:'smooth'
+   });
+  },1200);
+
+ }else{
+  result.textContent='Not quite! Try again, little explorer. ♡';
+  result.style.color='#a98aff';
+ }
+}
+
+document.getElementById('secret-code').addEventListener('keydown',e=>{
+ if(e.key==='Enter')checkCode();
+});
+
+/* FLOATING PARTICLES */
+
+function makeParticle(){
+ const p=document.createElement('div');
+ p.className='particle';
+ p.textContent=['✦','✧','·','♡'][Math.floor(Math.random()*4)];
+
+ p.style.left=Math.random()*100+'vw';
+ p.style.fontSize=(10+Math.random()*16)+'px';
+
+ const duration=5+Math.random()*7;
+ p.style.animationDuration=duration+'s';
+
+ document.body.appendChild(p);
+ setTimeout(()=>p.remove(),duration*1000);
+}
+
+setInterval(makeParticle,450);
+
+/* FINALE */
+
+function celebrate(){
+ for(let i=0;i<65;i++){
+  setTimeout(makeParticle,i*35);
+ }
+
+ const btn=document.querySelector('#final .gold-button');
+ btn.textContent='YOUR WISH IS IN THE STARS ✦';
+ btn.disabled=true;
+}
+
+/* AMBIENT AUDIO */
+
+let audioContext=null;
+let musicPlaying=false;
+let oscillators=[];
+let masterGain=null;
+
+function toggleMusic(){
+ const btn=document.getElementById('music-btn');
+
+ if(!audioContext){
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+
+  audioContext=new AudioCtx();
+  masterGain=audioContext.createGain();
+  masterGain.gain.value=0;
+  masterGain.connect(audioContext.destination);
+
+  [110,164.81,220].forEach((frequency,i)=>{
+   const oscillator=audioContext.createOscillator();
+   const gain=audioContext.createGain();
+
+   oscillator.type='sine';
+   oscillator.frequency.value=frequency;
+   gain.gain.value=i===0?.5:.2;
+
+   oscillator.connect(gain);
+   gain.connect(masterGain);
+   oscillator.start();
+
+   oscillators.push(oscillator);
+  });
+ }
+
+ if(audioContext.state==='suspended')audioContext.resume();
+
+ musicPlaying=!musicPlaying;
+
+ masterGain.gain.setTargetAtTime(
+  musicPlaying?.035:0,
+  audioContext.currentTime,
+  .4
+ );
+
+ btn.textContent=musicPlaying?'♫':'♪';
+}
+
+</script>
+</body>
+</html>
